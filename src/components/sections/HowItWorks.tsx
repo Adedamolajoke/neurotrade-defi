@@ -1,146 +1,149 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Wallet, Settings, Play, TrendingUp, CheckCircle } from 'lucide-react';
+import { Wallet, Settings, Play, TrendingUp, CheckCircle, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const steps = [
   {
     icon: Wallet,
     step: '01',
-    title: 'Connect Wallet',
-    description: 'Link your existing wallet securely. We support MetaMask, WalletConnect, Coinbase, and 20+ more.',
+    title: 'Connect',
+    description: 'Link your wallet securely. Support for MetaMask, WalletConnect, and 20+ providers.',
   },
   {
     icon: Settings,
     step: '02',
-    title: 'Configure Strategy',
-    description: 'Choose from pre-built AI strategies or customize your own risk parameters and asset preferences.',
+    title: 'Configure',
+    description: 'Choose AI strategies or customize risk parameters to match your goals.',
   },
   {
     icon: Play,
     step: '03',
-    title: 'Activate AI',
-    description: 'Our neural networks analyze market conditions in real-time and execute trades automatically.',
+    title: 'Activate',
+    description: 'Neural networks analyze markets and execute trades automatically.',
   },
   {
     icon: TrendingUp,
     step: '04',
-    title: 'Watch It Grow',
-    description: 'Monitor performance, receive insights, and let the AI optimize your portfolio 24/7.',
+    title: 'Optimize',
+    description: 'AI continuously learns and adapts, maximizing your returns 24/7.',
   },
-];
-
-const benefits = [
-  'No coding required',
-  'Start with as little as $100',
-  'Full transparency with on-chain proof',
-  'Withdraw anytime, no lock-ups',
 ];
 
 export default function HowItWorks() {
   return (
-    <section className="py-24 relative overflow-hidden">
-      <div className="absolute inset-0 gradient-bg opacity-50" />
+    <section className="py-32 relative overflow-hidden noise">
+      <div className="absolute inset-0 pattern-diagonal opacity-30 pointer-events-none" />
       
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-16"
-        >
-          <span className="text-green-400 text-sm font-semibold uppercase tracking-wider mb-4 block">
-            Getting Started
-          </span>
-          <h2 className="text-4xl sm:text-5xl font-bold text-white mb-4">
-            Start Trading in <span className="text-gradient">Minutes</span>
-          </h2>
-          <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-            No complex setup. No steep learning curve. Just connect, configure, and let AI handle the rest.
-          </p>
-        </motion.div>
-
-        {/* Steps */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
-          {steps.map((step, index) => (
-            <motion.div
-              key={step.step}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.15 }}
-              className="group relative"
-            >
-              {/* Connector line */}
-              {index < steps.length - 1 && (
-                <div className="hidden lg:block absolute top-12 left-full w-full h-px">
-                  <motion.div
-                    className="h-full bg-gradient-to-r from-green-500/50 to-transparent"
-                    initial={{ scaleX: 0 }}
-                    whileInView={{ scaleX: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.8, delay: index * 0.15 + 0.3 }}
-                    style={{ transformOrigin: 'left' }}
-                  />
-                </div>
-              )}
-              
-              <div className="relative">
-                <div className="w-24 h-24 rounded-2xl glass flex items-center justify-center mb-6 group-hover:bg-green-500/10 transition-colors duration-300 relative overflow-hidden">
-                  <div className="absolute inset-0 bg-gradient-to-br from-green-500/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  <step.icon className="w-10 h-10 text-green-400 relative z-10" />
-                  <div className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-green-500 text-black text-xs font-bold flex items-center justify-center">
-                    {step.step}
-                  </div>
-                </div>
-                <h3 className="text-xl font-semibold text-white mb-2">{step.title}</h3>
-                <p className="text-gray-400 text-sm leading-relaxed">{step.description}</p>
-              </div>
-            </motion.div>
-          ))}
+      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
+        {/* Header */}
+        <div className="grid lg:grid-cols-12 gap-8 mb-20">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="lg:col-span-6"
+          >
+            <span className="font-mono text-xs uppercase tracking-[0.3em] text-amber-500 mb-4 block">
+              The Process
+            </span>
+            <h2 className="text-4xl sm:text-5xl lg:text-6xl leading-[1.1]">
+              <span className="text-stone-300">Four Steps to</span>
+              <br />
+              <span className="font-display italic text-gradient">Autonomy</span>
+            </h2>
+          </motion.div>
+          
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2 }}
+            className="lg:col-span-5 lg:col-start-8 flex items-end"
+          >
+            <p className="text-stone-400 text-lg">
+              From connection to optimization — a streamlined journey to intelligent trading.
+            </p>
+          </motion.div>
         </div>
 
-        {/* Benefits & CTA */}
+        {/* Steps - horizontal with connecting line */}
+        <div className="relative">
+          {/* Connecting line - hidden on mobile */}
+          <div className="hidden lg:block absolute top-16 left-[12.5%] right-[12.5%] h-px bg-gradient-to-r from-transparent via-stone-700 to-transparent" />
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">
+            {steps.map((step, index) => (
+              <motion.div
+                key={step.step}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.15 }}
+                className="group"
+              >
+                <div className="relative">
+                  {/* Step number badge */}
+                  <div className="w-12 h-12 rounded-full bg-stone-900 border border-stone-800 flex items-center justify-center mb-6 relative z-10 group-hover:border-amber-500/50 group-hover:bg-amber-500/10 transition-all duration-300">
+                    <span className="font-mono text-sm text-amber-500">{step.step}</span>
+                  </div>
+
+                  {/* Icon */}
+                  <div className="w-16 h-16 rounded-2xl bg-stone-900/50 border border-stone-800 flex items-center justify-center mb-6 group-hover:border-amber-500/30 transition-colors duration-300">
+                    <step.icon className="w-7 h-7 text-stone-400 group-hover:text-amber-400 transition-colors" />
+                  </div>
+
+                  {/* Content */}
+                  <h3 className="font-display text-xl text-stone-200 mb-2 group-hover:text-amber-400 transition-colors">
+                    {step.title}
+                  </h3>
+                  <p className="text-stone-500 text-sm leading-relaxed">
+                    {step.description}
+                  </p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
+        {/* CTA Card */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="relative"
+          transition={{ duration: 0.6 }}
+          className="mt-24"
         >
-          <div className="absolute -inset-4 bg-gradient-to-r from-green-500/10 to-cyan-500/10 rounded-3xl blur-xl" />
-          <div className="relative glass-dark rounded-2xl p-8 md:p-12 border border-white/10">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+          <div className="glass-elevated rounded-3xl p-8 lg:p-12 relative overflow-hidden">
+            {/* Background glow */}
+            <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500/10 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2" />
+            
+            <div className="relative z-10 grid lg:grid-cols-2 gap-8 items-center">
               <div>
-                <h3 className="text-3xl font-bold text-white mb-4">
-                  Ready to Let AI Trade for You?
+                <h3 className="font-display text-3xl lg:text-4xl text-stone-200 mb-4">
+                  Ready to <span className="italic text-gradient">Begin?</span>
                 </h3>
-                <p className="text-gray-400 mb-6">
-                  Join thousands of traders who have automated their DeFi strategy with NeuroTrade.
+                <p className="text-stone-400 mb-6">
+                  Join thousands of traders who have automated their strategy. 
+                  Start with as little as $100.
                 </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
-                  {benefits.map((benefit, index) => (
-                    <motion.div
-                      key={benefit}
-                      initial={{ opacity: 0, x: -20 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: index * 0.1 }}
-                      className="flex items-center gap-2 text-sm text-gray-300"
-                    >
-                      <CheckCircle className="w-4 h-4 text-green-400" />
-                      {benefit}
-                    </motion.div>
+                <div className="flex flex-wrap gap-3">
+                  {['No coding required', 'Start with $100', 'Full transparency', 'No lock-ups'].map((item) => (
+                    <span key={item} className="inline-flex items-center gap-1.5 text-xs text-stone-500 font-mono">
+                      <CheckCircle className="w-3 h-3 text-green-500" />
+                      {item}
+                    </span>
                   ))}
                 </div>
               </div>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-end">
-                <Button size="xl" variant="gradient" className="w-full sm:w-auto">
+              
+              <div className="flex flex-col sm:flex-row gap-4 lg:justify-end">
+                <Button size="lg" className="btn-lift bg-gradient-to-r from-amber-500 to-amber-600 text-black font-semibold">
                   Launch App
+                  <ArrowRight className="ml-2 w-4 h-4" />
                 </Button>
-                <Button size="xl" variant="glass" className="w-full sm:w-auto">
+                <Button size="lg" variant="outline" className="border-stone-700 text-stone-300">
                   Schedule Demo
                 </Button>
               </div>

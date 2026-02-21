@@ -1,26 +1,38 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Oranienbaum, Space_Mono, Syne, DM_Sans } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+// Distinctive font pairing - Editorial serif for headlines, monospace for tech feel
+const oranienbaum = Oranienbaum({
+  weight: "400",
+  subsets: ["latin", "cyrillic"],
+  variable: "--font-display",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const spaceMono = Space_Mono({
+  weight: ["400", "700"],
   subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
+const syne = Syne({
+  subsets: ["latin"],
+  variable: "--font-accent",
+  display: "swap",
+});
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  variable: "--font-body",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "NeuroTrade - AI-Powered DeFi Trading",
+  title: "NeuroTrade — AI-Powered DeFi Trading",
   description: "Harness the power of advanced machine learning algorithms to automate your DeFi trading strategies. 24/7 intelligence for maximum returns.",
   keywords: ["DeFi", "AI Trading", "Cryptocurrency", "Automated Trading", "Web3"],
-  openGraph: {
-    title: "NeuroTrade - AI-Powered DeFi Trading",
-    description: "Let AI trade for you 24/7. Advanced machine learning algorithms for maximum DeFi returns.",
-    type: "website",
-  },
 };
 
 export default function RootLayout({
@@ -31,7 +43,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#0a0a0a] text-white`}
+        className={`${oranienbaum.variable} ${spaceMono.variable} ${syne.variable} ${dmSans.variable} antialiased bg-[#050505] text-white overflow-x-hidden`}
       >
         {children}
       </body>
